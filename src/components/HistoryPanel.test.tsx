@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import HistoryPanel from './HistoryPanel'
+import HistoryPanel, { csvCell } from './HistoryPanel'
 import type { HistoryEntry } from '../types'
 import type { TranslationResult } from '../utils/api'
 
@@ -65,5 +65,23 @@ describe('HistoryPanel', () => {
   it('shows the "Recent translations" section title', () => {
     render(<HistoryPanel history={mockHistory} onSelect={vi.fn()} onClear={vi.fn()} />)
     expect(screen.getByText(/Recent translations/i)).toBeInTheDocument()
+  })
+})
+
+describe('csvCell', () => {
+  it('quotes and escapes double quotes', () => {
+    expect(csvCell('say "hi"')).toBe('"say ""hi"""')
+  })
+
+  it('neutralises spreadsheet formula prefixes', () => {
+    expect(csvCell('=HYPERLINK("x")')).toBe('"\'=HYPERLINK(""x"")"')
+    expect(csvCell('+1')).toBe('"\'+1"')
+    expect(csvCell('-1')).toBe('"\'-1"')
+    expect(csvCell('@SUM(A1)')).toBe('"\'@SUM(A1)"')
+  })
+
+  it('leaves normal text alone and handles undefined', () => {
+    expect(csvCell('CPU high')).toBe('"CPU high"')
+    expect(csvCell(undefined)).toBe('""')
   })
 })
