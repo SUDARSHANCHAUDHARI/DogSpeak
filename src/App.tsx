@@ -70,7 +70,7 @@ export default function App() {
         remember={remember}
         idleMinutes={idleMinutes}
         onChange={setApiKey}
-        onSave={saveKey}
+        onSave={key => saveKey(key, remember)}
         onClear={clearKey}
         onProviderChange={changeProvider}
         onModelChange={changeModel}

@@ -9,6 +9,13 @@ interface Props {
   onClear: () => void
 }
 
+// Quote a CSV cell; prefix ' on formula-leading chars so AI output echoing log text can't run as a spreadsheet formula.
+export function csvCell(v: unknown): string {
+  const s = String(v ?? '')
+  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
+  return `"${safe.replace(/"/g, '""')}"`
+}
+
 function exportCsv(history: HistoryEntry[]) {
   const headers = ['Time', 'Severity', 'Audience', 'Headline', 'Explanation', 'Action']
   const rows = history.map(e => [
@@ -18,7 +25,7 @@ function exportCsv(history: HistoryEntry[]) {
     e.parsed.headline,
     e.parsed.explanation,
     e.parsed.action_needed,
-  ].map(v => `"${String(v).replace(/"/g, '""')}"`))
+  ].map(csvCell))
 
   const csv = [headers, ...rows].map(r => r.join(',')).join('\n')
   const blob = new Blob([csv], { type: 'text/csv' })
