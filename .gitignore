@@ -14,3 +14,7 @@ graphify-out/
 CLAUDE_TASKS.md
 
 repoguard-results/
+
+# Local Claude Code config — never commit
+.claude/settings.json
+.claude/settings.local.json

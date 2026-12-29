@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(npm list:*)",
-      "Bash(find src -type f \\\\\\( -name \"*.js\" -o -name \"*.jsx\" \\\\\\) -exec wc -l {} +)"
-    ]
-  }
-}
